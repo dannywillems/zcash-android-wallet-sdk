@@ -47,6 +47,10 @@ jobs:
           cache-dependency-path: onboarding/package-lock.json
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+        with:
+          # Enable GitHub Pages (GitHub Actions source) on first run so the
+          # deploy does not require the manual Settings -> Pages step.
+          enablement: true
       - name: Install dependencies
         run: npm install
       - name: Build site
