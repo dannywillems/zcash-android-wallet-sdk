@@ -88,6 +88,9 @@ fastlane/readme.md
 # Rust / Cargo
 fraget/
 
+# Node dependencies (any location)
+node_modules/
+
 # Onboarding course (Docusaurus). Source lives under onboarding/; build
 # output and deps are never committed.
 /onboarding/build/
