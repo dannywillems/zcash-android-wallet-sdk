@@ -88,6 +88,21 @@ fastlane/readme.md
 # Rust / Cargo
 fraget/
 
+# Onboarding course (Docusaurus). Source lives under onboarding/; build
+# output and deps are never committed.
+/onboarding/build/
+/onboarding/.docusaurus/
+/onboarding/node_modules/
+
+# Stray Docusaurus output if a local build is ever copied to the repo root.
+/404.html
+/index.html
+/sitemap.xml
+/search-index.json
+/.nojekyll
+/assets/
+/img/
+
 # other
 DecompileChecker.kt
 backup-dbs/

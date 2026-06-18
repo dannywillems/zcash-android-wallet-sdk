@@ -1,0 +1,61 @@
+/* Zcash Android Wallet SDK onboarding course custom styles. */
+
+:root {
+  --ifm-color-primary: #b8860b;
+  --ifm-color-primary-dark: #a67a0a;
+  --ifm-color-primary-darker: #9d730a;
+  --ifm-color-primary-darkest: #815f08;
+  --ifm-color-primary-light: #ca960c;
+  --ifm-color-primary-lighter: #d39c0d;
+  --ifm-color-primary-lightest: #e0ab1f;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #f4c430;
+  --ifm-color-primary-dark: #f2bb12;
+  --ifm-color-primary-darker: #e9b30a;
+  --ifm-color-primary-darkest: #c09409;
+  --ifm-color-primary-light: #f6cb4e;
+  --ifm-color-primary-lighter: #f7d05d;
+  --ifm-color-primary-lightest: #f9da88;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/*
+ * Pin the disclaimer announcement bar to the top of the viewport so it stays
+ * visible at every scroll position. Docusaurus lets the bar scroll away by
+ * default, which defeats the purpose of a "this site may be wrong" notice.
+ */
+div[class^='announcementBar_'] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: calc(var(--ifm-z-index-fixed) + 1);
+  height: var(--docusaurus-announcement-bar-height, 40px);
+  font-weight: 500;
+}
+
+/* Shift the fixed navbar down so it does not sit under the pinned bar. */
+.navbar {
+  top: var(--docusaurus-announcement-bar-height, 40px);
+}
+
+/* Push page content down by navbar + announcement bar height. */
+html {
+  scroll-padding-top: calc(
+    var(--ifm-navbar-height) + var(--docusaurus-announcement-bar-height, 40px)
+  );
+}
+
+:root {
+  --docusaurus-announcement-bar-height: 40px;
+}
+
+@media (max-width: 996px) {
+  :root {
+    --docusaurus-announcement-bar-height: 60px;
+  }
+}

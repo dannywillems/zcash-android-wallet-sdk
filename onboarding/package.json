@@ -1,0 +1,50 @@
+{
+  "name": "zcash-android-wallet-sdk-onboarding",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Code-anchored onboarding course for the Zcash Android Wallet SDK",
+  "dependencies": {
+    "@docusaurus/core": "^3.9.1",
+    "@docusaurus/preset-classic": "^3.9.1",
+    "@easyops-cn/docusaurus-search-local": "^0.52.1",
+    "@mdx-js/react": "^3.1.0",
+    "clsx": "^2.1.1",
+    "docusaurus-theme-github-codeblock": "^2.0.2",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "^3.9.1",
+    "@docusaurus/tsconfig": "^3.9.1",
+    "@docusaurus/types": "^3.9.1",
+    "patch-package": "^8.0.0",
+    "prettier": "^3.4.2",
+    "typescript": "~5.7.3"
+  },
+  "scripts": {
+    "postinstall": "patch-package"
+  },
+  "overrides": {
+    "js-yaml": "^4.2.0",
+    "serialize-javascript": "^7.0.3",
+    "uuid": "^11.1.1"
+  },
+  "engines": {
+    "node": ">=20.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  }
+}
