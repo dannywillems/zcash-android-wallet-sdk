@@ -23,7 +23,7 @@ below; an edge $A \to B$ means $B$ depends on $A$ (so $A$ must compile first
 and may not reference $B$). It is declared by the `include(...)` lines:
 
 ```kotlin reference title="settings.gradle.kts"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/settings.gradle.kts#L282-L291
+https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/settings.gradle.kts#L284-L290
 ```
 
 ```mermaid
@@ -62,7 +62,7 @@ Owns the JNI surface and the only Rust in the repository. It contains:
 The Rust crate dependencies are the cryptographic substance of the whole SDK:
 
 ```toml reference title="backend-lib/Cargo.toml"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/backend-lib/Cargo.toml#L18-L43
+https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/backend-lib/Cargo.toml#L18-L42
 ```
 
 Tests: `backend-lib/src/test/...` (JVM unit, e.g. `JniVotingModelsTest`) and

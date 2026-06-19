@@ -43,7 +43,7 @@ for tracked work, and asks for the first line under 72 characters.
 Certificate of Origin. Sign commits with `git commit -s`.
 
 ```text reference title="CONTRIBUTING.md"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/CONTRIBUTING.md#L165-L190
+https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/CONTRIBUTING.md#L165-L189
 ```
 
 **Rule 3.4 (CHANGELOG).** All enhancements and bug fixes are documented in
@@ -65,7 +65,7 @@ the local CI mirror before you push so you do not inherit or add to a broken
 state. This is stated in `AGENTS.md`:
 
 ```text reference title="AGENTS.md"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/AGENTS.md#L54-L60
+https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/AGENTS.md#L55-L60
 ```
 
 ## 3. The code: toolchain, build, and CI
@@ -75,19 +75,16 @@ rejects JDK 25+), the Android SDK + NDK `27.0.12077973`, and Rust `1.92.0` with
 the four Android targets. The Rust toolchain is pinned:
 
 ```toml reference title="rust-toolchain.toml"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/rust-toolchain.toml#L1-L9
+https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/rust-toolchain.toml#L1-L8
 ```
 
 The full setup walkthrough is
 [`docs/Setup.md`](https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/docs/Setup.md).
-The repository's root `Makefile` wraps the Gradle invocations:
-
-```makefile reference title="Makefile"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/Makefile#L24-L66
-```
-
-Note the `Makefile` forces `JAVA_HOME` to a Homebrew `openjdk@21`; adapt that
-line to your environment if your JDK 21 lives elsewhere.
+The build is driven directly through the Gradle wrapper (`./gradlew`); there is
+no Makefile in the repository. Common tasks map to wrapper tasks: `./gradlew
+assemble` to build, `./gradlew test` for unit tests, `./gradlew ktlint` and
+`./gradlew detektAll` for the style gates. Make sure `JAVA_HOME` points at a JDK
+17 or 21 install before invoking it.
 
 ### The local CI mirror
 
@@ -103,7 +100,7 @@ The stage-to-CI-job mapping and "which stage for which change" table are in
 `AGENTS.md`:
 
 ```text reference title="AGENTS.md"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/AGENTS.md#L44-L52
+https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/AGENTS.md#L44-L51
 ```
 
 Rule of thumb: `fast` (detekt + ktlint) for style/doc, `quick` (+ unit tests)
@@ -119,7 +116,7 @@ the API key secret exists), `test_android_modules_ftl` (Firebase, skipped for
 fork PRs), and `demo_app_release_build`:
 
 ```yaml reference title=".github/workflows/pull-request.yml"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/.github/workflows/pull-request.yml#L24-L36
+https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/.github/workflows/pull-request.yml#L24-L35
 ```
 
 Two things to note for fork contributors: the instrumentation jobs are gated on
@@ -170,5 +167,5 @@ skip the heavy jobs entirely.
 
 - [The PR checklist](./91-pr-checklist.md) reference page collapses this
   chapter into a pre-push list.
-- [The cheat sheet](./90-cheat-sheet.md) lists every command with its Makefile
-  target.
+- [The cheat sheet](./90-cheat-sheet.md) lists every command with its `./gradlew`
+  and `ci-local.sh` equivalent.

@@ -35,7 +35,7 @@ the doc comment enumerates the same download/validate/scan/delete/enhance
 stages:
 
 ```kotlin reference title="sdk-lib/src/main/java/cash/z/ecc/android/sdk/Synchronizer.kt"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/sdk-lib/src/main/java/cash/z/ecc/android/sdk/Synchronizer.kt#L752-L790
+https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/sdk-lib/src/main/java/cash/z/ecc/android/sdk/Synchronizer.kt#L752-L795
 ```
 
 **Invariant 11.3 (reactive, not imperative, state).** Sync state, balances, and

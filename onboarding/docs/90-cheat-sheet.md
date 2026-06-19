@@ -1,16 +1,16 @@
 ---
 sidebar_position: 90
 title: "Reference: local development cheat sheet"
-description: "Every command a contributor needs, anchored to the repository's Makefile and ci-local.sh targets."
+description: "Every command a contributor needs, anchored to the repository's Gradle wrapper and ci-local.sh targets."
 ---
 
 # Reference: local development cheat sheet
 
 ## 1. Why this page exists
 
-A single lookup for every command, anchored to the repository's own
-`Makefile` and `scripts/ci-local.sh` so you do not memorise Gradle invocations.
-For the reasoning behind these, see
+A single lookup for every command, anchored to the repository's own Gradle
+wrapper (`./gradlew`) and `scripts/ci-local.sh` so you can run the same checks
+CI runs. For the reasoning behind these, see
 [chapter 3](./03-build-and-contribution-loop.md).
 
 ## 2. Toolchain
@@ -29,20 +29,20 @@ rustup target add armv7-linux-androideabi aarch64-linux-android \
 
 ## 3. Commands
 
-These wrap the repository's root `Makefile`:
+`scripts/ci-local.sh` dispatches the staged checks that mirror CI:
 
-```makefile reference title="Makefile"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/Makefile#L24-L86
+```bash reference title="scripts/ci-local.sh"
+https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/scripts/ci-local.sh#L97-L116
 ```
 
 | Task | Command | Notes |
 |---|---|---|
-| Build everything | `./gradlew assemble` or `make build` | debug + release |
-| Unit tests | `./gradlew test` or `make test` | no device |
-| Format Kotlin | `./gradlew ktlintFormat` or `make format` | |
-| Check format | `./gradlew ktlint` or `make check-format` | blocking in CI |
-| Static analysis | `./gradlew detektAll` or `make detekt` | blocking in CI |
-| Android lint | `make android-lint` | |
+| Build everything | `./gradlew assemble` | debug + release |
+| Unit tests | `./gradlew test` | no device |
+| Format Kotlin | `./gradlew ktlintFormat` | |
+| Check format | `./gradlew ktlint` | blocking in CI |
+| Static analysis | `./gradlew detektAll` | blocking in CI |
+| Android lint | `./gradlew :sdk-lib:lintRelease` | |
 | Instrumentation | `./gradlew :sdk-lib:pixel2TargetDebugAndroidTest` | managed device |
 | Local CI (style) | `./scripts/ci-local.sh fast` | ~30s; run first |
 | Local CI (logic) | `./scripts/ci-local.sh quick` | + unit tests |
@@ -78,7 +78,7 @@ synchronizer.createProposedTransactions(proposal, spendingKey).collect { result 
 
 ## 6. Exercises
 
-1. From a clean checkout, run `make help` and `./scripts/ci-local.sh help` and
-   confirm both print their target lists.
+1. From a clean checkout, run `./scripts/ci-local.sh help` and confirm it
+   prints its target list.
 2. Run `./scripts/ci-local.sh fast` and confirm it passes on an unmodified
    tree.

@@ -97,7 +97,7 @@ The actual throw constructs a `java/lang/RuntimeException`; if even that fails
 it logs rather than re-panicking:
 
 ```rust reference title="backend-lib/src/main/rust/utils/exception.rs"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/backend-lib/src/main/rust/utils/exception.rs#L53-L67
+https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/backend-lib/src/main/rust/utils/exception.rs#L53-L66
 ```
 
 The consequence for a contributor: a Rust-side error becomes a Kotlin
@@ -126,7 +126,7 @@ librustzcash `Network`. `0` is testnet, `1` is mainnet; anything else is an
 error, not a silent default:
 
 ```rust reference title="backend-lib/src/main/rust/lib.rs"
-https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/backend-lib/src/main/rust/lib.rs#L3678-L3688
+https://github.com/zcash/zcash-android-wallet-sdk/blob/0b917f2e3218e74e3f36a87bae5ccb9ee0e9b985/backend-lib/src/main/rust/lib.rs#L3678-L3687
 ```
 
 ## 4. Failure modes
